@@ -1,5 +1,8 @@
 # AMA - Amigos Mãos Abertas
 
+> **Matéria:** Desenvolvimento Web Front End  
+> **Atividade:** Interface Moderna com React + Vite e Design System
+
 Sistema de gestão de estoque para a ONG AMA, que arrecada produtos alimentícios para doação.
 
 ## Dupla
