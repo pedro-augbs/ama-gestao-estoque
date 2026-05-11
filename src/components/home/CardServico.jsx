@@ -16,7 +16,7 @@ export function CardServico({ icon: Icon, title, description, href }) {
       <CardContent className="mt-auto">
         <Button asChild variant="ghost" className="w-full justify-between group-hover:text-primary">
           <Link to={href}>
-            Acessar módulo
+            Abrir
             <ArrowRight className="h-4 w-4" />
           </Link>
         </Button>

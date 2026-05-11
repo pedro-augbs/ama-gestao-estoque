@@ -4,25 +4,25 @@ export const servicos = [
   {
     icon: PackagePlus,
     title: 'Controle de Entradas',
-    description: 'Registre doações recebidas com data, doador e quantidade de cada item.',
+    description: 'Registre as doações recebidas com data, doador, quantidade e validade.',
     href: '/entradas',
   },
   {
     icon: PackageMinus,
     title: 'Controle de Saídas',
-    description: 'Gerencie as distribuições realizadas para famílias e parceiros da AMA.',
+    description: 'Registre as distribuições feitas para famílias e instituições parceiras.',
     href: '/saidas',
   },
   {
     icon: BarChart3,
     title: 'Relatórios',
-    description: 'Visualize métricas de estoque, doações e distribuições em tempo real.',
+    description: 'Veja o resumo do estoque e as últimas movimentações registradas.',
     href: '/relatorios',
   },
   {
     icon: BellRing,
     title: 'Alertas de Estoque',
-    description: 'Monitore itens com quantidade crítica e evite falta de produtos essenciais.',
+    description: 'Itens com quantidade abaixo do mínimo ou com validade próxima.',
     href: '/alertas',
   },
 ]
@@ -49,9 +49,9 @@ export const saidas = [
 ]
 
 export const metricas = [
-  { label: 'Total de Itens em Estoque', valor: '1.847', descricao: 'unidades cadastradas' },
-  { label: 'Doações Recebidas', valor: '647', descricao: 'este mês' },
-  { label: 'Distribuições Realizadas', valor: '312', descricao: 'este mês' },
+  { label: 'Total de Itens em Estoque', valor: '1.203', descricao: 'unidades cadastradas' },
+  { label: 'Doações Recebidas', valor: '418', descricao: 'este mês' },
+  { label: 'Distribuições Realizadas', valor: '231', descricao: 'este mês' },
   { label: 'Itens em Nível Crítico', valor: '4', descricao: 'requerem atenção' },
 ]
 

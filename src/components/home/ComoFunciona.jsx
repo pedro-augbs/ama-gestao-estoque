@@ -5,25 +5,25 @@ const etapas = [
     numero: '01',
     icon: PackagePlus,
     titulo: 'Receba',
-    descricao: 'Registre os alimentos doados com data, doador e origem de cada contribuição.',
+    descricao: 'Registre as doações recebidas informando o item, quantidade, doador e validade.',
   },
   {
     numero: '02',
     icon: Warehouse,
     titulo: 'Armazene',
-    descricao: 'Organize os itens por categoria e controle o estoque de forma eficiente.',
+    descricao: 'Acompanhe o que está no estoque e identifique categorias com mais volume.',
   },
   {
     numero: '03',
     icon: PackageMinus,
     titulo: 'Distribua',
-    descricao: 'Registre as saídas para famílias, abrigos e parceiros da AMA.',
+    descricao: 'Registre as saídas para famílias e parceiros atendidos pela AMA.',
   },
   {
     numero: '04',
     icon: BarChart3,
     titulo: 'Monitore',
-    descricao: 'Acompanhe relatórios e alertas automáticos para manter o estoque saudável.',
+    descricao: 'Verifique relatórios e receba alertas sobre itens em falta ou perto do vencimento.',
   },
 ]
 
@@ -32,10 +32,9 @@ export function ComoFunciona() {
     <section id="como-funciona" className="py-20 bg-accent/20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Como Funciona</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Como usar o sistema</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Um fluxo simples e eficiente para gerenciar cada doação da AMA, do recebimento
-            à distribuição.
+            Quatro passos para manter o controle do estoque de doações da AMA.
           </p>
         </div>
 
