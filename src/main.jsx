@@ -6,7 +6,7 @@ import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider defaultTheme="light" storageKey="ama-theme">
+    <ThemeProvider defaultTheme="system" storageKey="ama-theme">
       <App />
     </ThemeProvider>
   </StrictMode>,

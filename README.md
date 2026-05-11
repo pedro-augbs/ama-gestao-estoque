@@ -5,7 +5,7 @@ Sistema de gestão de estoque para a ONG AMA, que arrecada produtos alimentício
 ## Dupla
 
 - Pedro Augusto
-- [Nome do Parceiro]
+- Igor Salles
 
 ## Descrição
 
