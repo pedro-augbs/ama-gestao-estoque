@@ -1,7 +1,7 @@
-import { BellRing, AlertTriangle } from 'lucide-react'
+import { BellRing, AlertTriangle, Clock } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { alertas } from '@/data/mock'
+import { alertas, alertasVencimento } from '@/data/mock'
 
 export function Alertas() {
   return (
@@ -52,6 +52,53 @@ export function Alertas() {
           ))}
         </div>
       )}
+
+      <div className="mt-10">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+            <Clock className="h-5 w-5 text-primary" />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold">Vencendo em Breve</h2>
+            <p className="text-muted-foreground text-sm">Produtos que vencem nos próximos 7 dias</p>
+          </div>
+        </div>
+
+        {alertasVencimento.length === 0 ? (
+          <Card className="text-center py-12">
+            <CardContent>
+              <p className="text-muted-foreground">Nenhum produto vencendo em breve.</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid gap-4">
+            {alertasVencimento.map((alerta) => (
+              <Card key={alerta.id} className="border-primary/30">
+                <CardContent className="flex items-center justify-between py-5">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Clock className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold">{alerta.item}</p>
+                      <p className="text-sm text-muted-foreground">Vence em: {alerta.validade}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 text-right">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Quantidade</p>
+                      <p className="text-2xl font-bold">{alerta.quantidade}</p>
+                    </div>
+                    <Badge variant="default">
+                      {alerta.diasRestantes === 1 ? '1 dia' : `${alerta.diasRestantes} dias`}
+                    </Badge>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
     </main>
   )
 }
