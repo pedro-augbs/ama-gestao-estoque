@@ -1,16 +1,55 @@
-# React + Vite
+# AMA - Amigos Mãos Abertas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de gestão de estoque para a ONG AMA, que arrecada produtos alimentícios para doação.
 
-Currently, two official plugins are available:
+## Dupla
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Pedro Augusto
+- [Nome do Parceiro]
 
-## React Compiler
+## Descrição
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Painel de serviços digitais desenvolvido em React com Vite, Tailwind CSS e shadcn/ui. A aplicação representa o sistema de gestão de estoque da ONG AMA - Amigos Mãos Abertas, permitindo visualizar e gerenciar doações de alimentos com módulos de Entradas, Saídas, Relatórios e Alertas de estoque crítico. Suporta tema claro e escuro com cor primária em âmbar dourado.
 
-## Expanding the ESLint configuration
+## Tecnologias Utilizadas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React 19** — biblioteca de interface
+- **Vite** — bundler e dev server
+- **Tailwind CSS** — estilização utilitária
+- **shadcn/ui** — componentes de interface (Card, Table, Badge, Button, DropdownMenu)
+- **React Router DOM** — roteamento entre páginas
+- **Lucide React** — ícones
+
+## Como Executar
+
+```bash
+# Instalar dependências
+npm install
+
+# Rodar em modo desenvolvimento
+npm run dev
+```
+
+Acesse em: http://localhost:5173
+
+## Estrutura do Projeto
+
+```
+src/
+├── components/
+│   ├── layout/    # Header, Footer, ThemeToggle
+│   ├── home/      # HeroSection, CardServico, ComoFunciona
+│   └── ui/        # Componentes shadcn/ui
+├── pages/         # Home, Entradas, Saidas, Relatorios, Alertas
+├── data/          # Dados fictícios (mock.js)
+└── lib/           # Utilitários (cn)
+```
+
+## Funcionalidades
+
+- **Home** — Landing page com hero, módulos do sistema e passo a passo
+- **Entradas** — Tabela de doações recebidas
+- **Saídas** — Tabela de distribuições realizadas
+- **Relatórios** — Métricas do estoque e movimentações recentes
+- **Alertas** — Itens com estoque abaixo do nível mínimo
+- **Theme Switch** — Alternância entre tema claro, escuro e sistema
