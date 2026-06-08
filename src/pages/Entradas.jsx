@@ -23,7 +23,8 @@ function getValidadeStatus(validade) {
   return { label: 'OK', variant: 'success' }
 }
 
-const formInicial = { doador: '', item: '', quantidade: '', data: '', validade: '' }
+const hoje = new Date().toISOString().split('T')[0]
+const formInicial = { doador: '', item: '', quantidade: '', data: hoje, validade: '' }
 
 export function Entradas() {
   const [entradas, setEntradas] = useState([])

@@ -12,7 +12,8 @@ function formatarData(dataISO) {
   return `${dia}/${mes}/${ano}`
 }
 
-const formInicial = { beneficiario: '', item: '', quantidade: '', data: '' }
+const hoje = new Date().toISOString().split('T')[0]
+const formInicial = { beneficiario: '', item: '', quantidade: '', data: hoje }
 
 export function Saidas() {
   const [saidas, setSaidas] = useState([])
