@@ -1,15 +1,30 @@
+import { useState, useEffect } from 'react'
 import { BarChart3 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
-import { metricas, entradas, saidas } from '@/data/mock'
+import { metricas } from '@/data/mock'
 
-const movimentacoes = [
-  ...entradas.slice(0, 5).map((e) => ({ ...e, tipo: 'Entrada', parte: e.doador })),
-  ...saidas.slice(0, 5).map((s) => ({ ...s, tipo: 'Saída', parte: s.beneficiario })),
-].sort((a, b) => b.id - a.id).slice(0, 8)
+const API_URL = 'http://localhost:3001'
 
 export function Relatorios() {
+  const [movimentacoes, setMovimentacoes] = useState([])
+  const [carregando, setCarregando] = useState(true)
+
+  useEffect(() => {
+    Promise.all([
+      fetch(`${API_URL}/entradas`).then((r) => r.json()),
+      fetch(`${API_URL}/saidas`).then((r) => r.json()),
+    ]).then(([entradas, saidas]) => {
+      const todas = [
+        ...entradas.slice(0, 5).map((e) => ({ ...e, tipo: 'Entrada', parte: e.doador })),
+        ...saidas.slice(0, 5).map((s) => ({ ...s, tipo: 'Saída', parte: s.beneficiario })),
+      ].sort((a, b) => b.id - a.id).slice(0, 8)
+      setMovimentacoes(todas)
+      setCarregando(false)
+    })
+  }, [])
+
   return (
     <main className="container mx-auto px-4 py-10">
       <div className="flex items-center gap-3 mb-8">
@@ -42,30 +57,34 @@ export function Relatorios() {
           <CardDescription>Últimas entradas e saídas registradas</CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Data</TableHead>
-                <TableHead>Tipo</TableHead>
-                <TableHead>Parte</TableHead>
-                <TableHead>Item</TableHead>
-                <TableHead className="text-right">Qtd.</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {movimentacoes.map((m, i) => (
-                <TableRow key={i}>
-                  <TableCell className="text-muted-foreground">{m.data}</TableCell>
-                  <TableCell>
-                    <Badge variant={m.tipo === 'Entrada' ? 'success' : 'info'}>{m.tipo}</Badge>
-                  </TableCell>
-                  <TableCell className="font-medium">{m.parte}</TableCell>
-                  <TableCell>{m.item}</TableCell>
-                  <TableCell className="text-right font-mono">{m.quantidade}</TableCell>
+          {carregando ? (
+            <p className="text-sm text-muted-foreground text-center py-6">Buscando dados da API...</p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Data</TableHead>
+                  <TableHead>Tipo</TableHead>
+                  <TableHead>Parte</TableHead>
+                  <TableHead>Item</TableHead>
+                  <TableHead className="text-right">Qtd.</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {movimentacoes.map((m, i) => (
+                  <TableRow key={i}>
+                    <TableCell className="text-muted-foreground">{m.data}</TableCell>
+                    <TableCell>
+                      <Badge variant={m.tipo === 'Entrada' ? 'success' : 'info'}>{m.tipo}</Badge>
+                    </TableCell>
+                    <TableCell className="font-medium">{m.parte}</TableCell>
+                    <TableCell>{m.item}</TableCell>
+                    <TableCell className="text-right font-mono">{m.quantidade}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </CardContent>
       </Card>
     </main>
